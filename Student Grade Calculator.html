@@ -1,0 +1,85 @@
+<html>
+    <head>
+        <title>Student Grade Calculator</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                background-color: #f0f0f0;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 100vh;
+            }
+            .container {
+                background-color: #ffffff;
+                padding: 20px;
+                border-radius: 8px;
+                box-shadow: 0 0 10px rgba(255, 0, 0, 0.1);
+                text-align: center;
+            }
+            input {
+                margin: 10px;
+                padding: 10px;
+                width: 200px;
+            }
+            button {
+                padding: 10px 20px;
+                background-color: #002fff;
+                color: #ffffff;
+                border: none;
+                border-radius: 4px;
+                cursor: pointer;
+            }
+            button:hover {
+                background-color: #00fffb;
+            }
+            .result {
+                margin-top: 20px;
+            }
+        </style>
+    <body>
+        
+        <div class="container">
+            <h2>Student Grade Calculator</h2>
+
+            <input type="number" id="english" placeholder="Enter English Marks">
+            <input type="number" id="math" placeholder="Enter Math Marks">
+            <input type="number" id="science" placeholder="Enter Science Marks">
+
+            <button onclick="calculateGrade()">Calculate Result</button>
+
+            <div class="result">
+                <p>Total Marks: <span id="total">0</span></p>
+                <p>Percentage: <span id="percentage">0%</span></p>
+                <p>Grade: <span id="grade">-</span></p>
+            </div>
+        </div>
+        <script>
+            function calculateGrade() {
+
+                let english =
+                Number(document.getElementById("english").value);
+                let math = Number(document.getElementById("math").value);
+                let science = Number(document.getElementById("science").value);
+
+                let total = english + math + science;
+                let percentage = total / 3;
+                let grade;
+
+                if (percentage >= 80) {
+                    grade = "A";
+                } else if (percentage >= 60) {
+                    grade = "B";
+                } else if (percentage >= 40) {
+                    grade = "C";
+                } else {
+                    grade = "Fail";
+                }
+
+                document.getElementById("total").textContent = total;
+                document.getElementById("percentage").textContent = percentage.toFixed(2) + "%";
+                document.getElementById("grade").textContent = grade;
+            }
+        </script>
+    </body>
+</html>
